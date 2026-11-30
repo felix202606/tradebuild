@@ -25,6 +25,9 @@ export function metadataFor(doc: PageDoc): Metadata {
   };
 }
 
+/** Absolute URL matching Next.js metadata resolution (the homepage origin has no trailing slash). */
 export function absolute(path: string) {
-  return new URL(path, SITE).toString();
+  const url = new URL(path, SITE);
+  if (url.pathname === "/" && url.search === "" && url.hash === "") return url.origin;
+  return url.toString();
 }

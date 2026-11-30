@@ -1,6 +1,6 @@
 # tradebuild
 
-交易系统交付说明站点，面向 [tradebuild.dev](https://tradebuild.dev)。
+交易系统交付说明站点，面向 [tradebuild.dev](https://www.tradebuild.dev)。
 
 页面按系统、机构类型和市场组合生成。当前种子数据是 7 类系统、16 类机构和 20 个市场。新增任一维度，都会和其他两个维度自动组合成新页面。
 

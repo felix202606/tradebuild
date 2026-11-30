@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { allPaths } from "@/lib/seo/compose";
 import { getCatalog } from "@/lib/seo/load";
-import { SITE, UPDATED } from "@/lib/site";
+import { absolute } from "@/lib/seo/metadata";
+import { UPDATED } from "@/lib/site";
 import { getSolutions } from "@/sanity/client";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -10,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const solution of solutions) paths.add(`/solutions/${solution.slug}`);
   const lastModified = new Date(UPDATED);
   return [...paths].map((path) => ({
-    url: new URL(path, SITE).toString(),
+    url: absolute(path),
     lastModified,
   }));
 }
