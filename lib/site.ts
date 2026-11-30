@@ -1,4 +1,4 @@
-export const SITE = "https://tradebuild.dev";
+export const SITE = "https://www.tradebuild.dev";
 export const UPDATED = "2026-11-09";
 export const EMAIL = "contact@tradebuild.dev";
 export const ORG_ID = `${SITE}/#organization`;

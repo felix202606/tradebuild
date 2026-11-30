@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HeroTerminal } from "@/components/hero-terminal";
 import { JsonLd } from "@/components/json-ld";
 import { CtaBand, Eyebrow, FaqList, GhostLink, PrimaryLink, SectionHeading } from "@/components/ui";
@@ -7,6 +8,22 @@ import type { PageDoc } from "@/lib/seo/types";
 import { getAbout, getFaqs, getSolutions } from "@/sanity/client";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    languages: {
+      "zh-CN": "/",
+      "x-default": "/",
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "zh_CN",
+    siteName: "tradebuild",
+    url: "/",
+  },
+};
 
 const ANSWER =
   "tradebuild 为交易所、券商、支付机构和金融科技公司提供数字资产与传统金融交易基础设施：白标虚拟币交易所、RWA 代币化交易所、MPC 托管钱包，以及股票、期货、外汇和电商系统，配套流动性、KYT 与合规工具。";
